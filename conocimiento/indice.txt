@@ -1,2 +1,7 @@
 # Un nombre de archivo por línea. Las líneas que empiezan por # no se leen.
 restablecer-contrasena.md
+partes-de-incidencia.md
+correos-coordinaciones.md
+convalidaciones.md
+problemas-de-aprendizaje.md
+protocolo-acoso.md
