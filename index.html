@@ -246,7 +246,7 @@ function score(text,tokens,entry){
 function find(q){
   var text=norm(q);var tokens=text.split(" ").filter(Boolean);
   var res=KBN.map(function(e){return {it:e.it,s:score(text,tokens,e)*(e.it.w||1)};}).filter(function(r){return r.s>=1;}).sort(function(a,b){return b.s-a.s;});
-  return res;
+  if(res.some(function(r){return r.it.doc;}))res=res.filter(function(r){return r.it.doc;});return res;
 }
 function byId(id){for(var i=KB.length-1;i>=0;i--)if(KB[i].id===id)return KB[i];}
 
@@ -274,7 +274,7 @@ function cargarDocumento(nombre){
     var corte=txt.match(/^---[ \t]*$/m);if(!corte)throw new Error("Falta la línea --- en "+nombre);
     var datos={};
     txt.slice(0,corte.index).split("\n").forEach(function(l){var i=l.indexOf(":");if(i>0)datos[norm(l.slice(0,i))]=l.slice(i+1).trim();});
-    var it={id:nombre.replace(/\.md$/,""),t:datos.titulo||nombre,k:lista(datos.claves),a:aHtml(txt.slice(corte.index+corte[0].length)),w:3,s:lista(datos.relacionados)};
+    var it={id:nombre.replace(/\.md$/,""),t:datos.titulo||nombre,k:lista(datos.claves),a:aHtml(txt.slice(corte.index+corte[0].length)),w:3,doc:1,s:lista(datos.relacionados)};
     KB.push(it);KBN.push({it:it,k:it.k.map(norm)});
   }).catch(function(e){console.warn("Villín:",e.message);});
 }
