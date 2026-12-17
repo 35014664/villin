@@ -5,3 +5,5 @@ correos-coordinaciones.md
 convalidaciones.md
 problemas-de-aprendizaje.md
 protocolo-acoso.md
+protocolo-pirs.md
+ayuda-urgente.md
