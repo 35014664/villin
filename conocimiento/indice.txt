@@ -7,3 +7,5 @@ problemas-de-aprendizaje.md
 protocolo-acoso.md
 protocolo-pirs.md
 ayuda-urgente.md
+comisiones-de-servicio.md
+gdcan-horas-certificadas.md
